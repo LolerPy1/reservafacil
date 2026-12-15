@@ -15,6 +15,4 @@ Ubuntu Server 24.04 LTS en VirtualBox (VM "Ubuntu Server": 10 vCPU, 8 GB de RAM,
 5. `java -version`, `git --version`, `systemctl status systemd-journald --no-pager`
 
 ## Estado y limitaciones
-Repositorio privado: https://github.com/LolerPy1/reservafacil
-
-Pendiente: invitar al profesor como colaborador.
+Repositorio público: https://github.com/LolerPy1/reservafacil
