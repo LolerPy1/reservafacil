@@ -6,6 +6,6 @@
 | H03-H05 | Sin reto, registro ni paquete asignados | El profesor no los ha facilitado | Ejemplo de la guía, dpkg.log y ncdu | Pendiente de indicación |
 | H05 | `command -v ncdu` responde tras desinstalar | Caché de rutas de bash | `hash -r` | Resuelta |
 | H06 | Modo puente no probado | Requiere permiso del centro | Solo NAT e interna | Pendiente de autorización |
-| General | Sin repositorio remoto | No hay repositorio GitHub creado | Commits locales y copia externa | Pendiente |
+| General | Sin repositorio remoto al cerrar H06 | No había repositorio GitHub creado | Creado en privado y subidos main y etiquetas | Resuelta; falta invitar al profesor |
 | H06 | Primera prueba de restauración no válida | El inicio de sesión falló y el archivo de prueba no se creó | Repetida comprobando el archivo antes de restaurar | Resuelta |
 | H06 | Aviso UBSAN del kernel en vboxguest al usar la carpeta compartida | No investigada | Comprobada lectura y escritura | Abierta, sin efecto observado |
