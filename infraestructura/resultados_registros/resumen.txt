@@ -1,0 +1,6 @@
+   6407 status
+   1048 configure
+    607 install
+    537 startup
+    441 upgrade
+     94 trigproc
