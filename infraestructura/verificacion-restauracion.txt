@@ -1,0 +1,5 @@
+Instantanea: A1-base-antes-docker (2026-12-15, VM apagada)
+ANTES    12:10  ~/prueba-restauracion-A1.txt creado y comprobado con ls -l
+         Copia externa: bundle clonado y tar.gz leido en Windows
+DESPUES  12:12  Archivo de prueba ausente
+         usuario sysadmin, RAM 7.8Gi, / al 55 %, repositorio limpio en 2be7974 (H05)

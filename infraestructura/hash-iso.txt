@@ -5,5 +5,5 @@ Hash esperado:  d6dab0c3a657988501b4bd76f1297c053df710e06e0c3aece60dead24f270b4d
 Hash calculado: d6dab0c3a657988501b4bd76f1297c053df710e06e0c3aece60dead24f270b4d
 Resultado: COINCIDE
 Firma de SHA256SUMS: valida (gpgv, Ubuntu CD Image Automatic Signing Key 2012, clave 843938DF228D22F7B3742BC0D94AA3F0EFE21092)
-Nota: la ISO original de la instalacion (25/09/2025) no se conserva. Se ha descargado de nuevo la misma version,
+Nota: la ISO original de la instalacion (25/09/2025) no esta en la carpeta Descargas. Se ha descargado de nuevo la misma version,
 identificada en la VM con /var/log/installer/media-info: Ubuntu-Server 24.04.2 LTS (20250216.2).
