@@ -1,0 +1,162 @@
+$ date -Is
+2026-12-15T11:53:59+01:00
+
+$ whoami
+sysadmin
+
+$ hostnamectl
+ Static hostname: ubuntu-server
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 013afc7314ff45eda8ac0e4e40805d03
+         Boot ID: bb972f7d87e840adb974c071f9c897b1
+  Virtualization: oracle
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-139-generic
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 2w
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+$ uname -r
+6.8.0-139-generic
+
+$ uname -m
+x86_64
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  10
+On-line CPU(s) list:                     0-9
+Vendor ID:                               GenuineIntel
+Model name:                              13th Gen Intel(R) Core(TM) i7-13700HX
+CPU family:                              6
+Model:                                   191
+Thread(s) per core:                      1
+Core(s) per socket:                      10
+Socket(s):                               1
+Stepping:                                2
+BogoMIPS:                                4607.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt sha_ni arat md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               480 KiB (10 instances)
+L1i cache:                               320 KiB (10 instances)
+L2 cache:                                12.5 MiB (10 instances)
+L3 cache:                                300 MiB (10 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-9
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       511Mi       6.9Gi       808Ki       556Mi       7.3Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+$ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+NAME                       SIZE TYPE FSTYPE      MOUNTPOINTS
+sda                         25G disk             
+├─sda1                       1M part             
+├─sda2                       2G part ext4        /boot
+└─sda3                      23G part LVM2_member 
+  └─ubuntu--vg-ubuntu--lv 11.5G lvm  ext4        /
+sr0                       1024M rom              
+
+$ df -h /
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   12G  4.9G  5.8G  46% /
+
+$ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe98:77f8/64 fe80::a00:27ff:fe98:77f8/64 
+
+$ ip route
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+
+$ getent hosts archive.ubuntu.com
+2620:2d:4002:1::103 archive.ubuntu.com
+2620:2d:4002:1::102 archive.ubuntu.com
+2a06:bc80:0:1000::16 archive.ubuntu.com
+2620:2d:4002:1::101 archive.ubuntu.com
+2a06:bc80:0:1000::18 archive.ubuntu.com
+2a06:bc80:0:1000::17 archive.ubuntu.com
+2620:2d:4000:1::102 archive.ubuntu.com
+2620:2d:4000:1::101 archive.ubuntu.com
+2a06:bc80:10:1000::1d6 archive.ubuntu.com
+2620:2d:4000:1::103 archive.ubuntu.com
+2a06:bc80:10:1000::1fd archive.ubuntu.com
+2a06:bc80:10:1000::184 archive.ubuntu.com
+
+$ sudo apt update
+Hit:1 http://es.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://es.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://es.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:5 http://es.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+Get:7 http://es.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Get:8 http://es.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [189 kB]
+Get:9 http://es.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Get:10 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+Get:11 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [55.0 kB]
+Get:12 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Get:13 http://es.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Get:14 http://es.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Get:16 http://es.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Get:17 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]
+Get:18 http://es.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:19 http://es.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Get:20 http://es.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Get:21 http://es.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:22 http://es.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [40.6 kB]
+Get:23 http://es.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5760 B]
+Get:24 http://es.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:25 http://es.archive.ubuntu.com/ubuntu noble-backports/universe Translation-en [18.6 kB]
+Get:26 http://es.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.7 kB]
+Get:27 http://es.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+Get:28 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+Get:29 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Get:30 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:31 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Fetched 13.4 MB in 2s (6845 kB/s)
+Reading package lists...

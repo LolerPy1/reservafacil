@@ -1,0 +1,25 @@
+2026-12-15T12:04:41
+
+
+Name                      : 13th Gen Intel(R) Core(TM) i7-13700HX
+NumberOfCores             : 16
+NumberOfLogicalProcessors : 24
+
+
+
+RAM GiB: 31.71
+
+
+Caption        : Microsoft Windows 11 Pro
+OSArchitecture : 64 bits
+
+
+
+
+
+Name     : C
+UsadoGiB : 238,3
+LibreGiB : 60,7
+
+
+
