@@ -1,0 +1,4 @@
+ID: SOL-001
+Cliente: Cliente ficticio
+Solicitud: alta en ReservaFacil
+Estado: pendiente

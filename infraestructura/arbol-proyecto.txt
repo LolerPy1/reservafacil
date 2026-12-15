@@ -1,0 +1,23 @@
+.
+├── backend
+├── contenedores
+├── docs
+├── evidencias
+│   ├── H01
+│   ├── H02
+│   ├── H03
+│   ├── H04
+│   ├── H05
+│   └── H06
+├── frontend
+├── incidencias
+├── infraestructura
+│   ├── registros
+│   ├── resultados_registros
+│   └── solicitudes
+│       ├── entrada
+│       ├── procesadas
+│       └── respaldo
+└── kubernetes
+
+21 directories
